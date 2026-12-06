@@ -1,0 +1,45 @@
+import java.util.* ;
+import java.io.*; 
+public class Solution {
+	public static int savedCash(int n, ArrayList<Integer> cash, int m, ArrayList<Integer> locker) {
+		// Write your code here.
+
+
+		for(int i = 1; i < m; i++){
+			locker.set(i, Math.min(locker.get(i), locker.get(i-1)));
+		}
+
+		Collections.sort(cash);
+		Collections.sort(locker);
+		int ans = 0;
+		int i = 0;
+		int j = 0;
+
+		while(i < n && j < m){
+			if(cash.get(i) <= locker.get(j)){
+				ans++;
+				i++;
+				j++;
+			}else{
+				j++;
+			}
+		}
+		return ans;
+
+		
+	}
+}
+
+Problem statement
+Ninja has two arrays ‘CASH’’ and ‘LOCKER’ denoting the height of each stack of cash of unit width and height of ‘N’ sections in the locker respectively.
+
+The locker sections are labeled from 0 to ‘N’ - 1 from left to right.
+Cash stacks can only be put in the locker by following the certain rules:
+Cash stacks can’t be piled up
+You can take any order of cash stack
+You can push the stack in the locker only from left to right
+If height of some stack is greater than the height of locker section then the stack will be stopped before that room
+Ninja wants your help to find the maximum number of cash stacks he can put into the locker.
+
+For Example:
+As we can see from the example below we are only able to put two stacks in the locker so our answer will be 2.
